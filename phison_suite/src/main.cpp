@@ -22,7 +22,7 @@ void print_suite_usage(const char *prog_name) {
               << "  " << ANSI_GREEN << "scan / getinfo" << ANSI_RESET << "   Query connected drive status, controller model & metadata\n"
               << "  " << ANSI_GREEN << "edit" << ANSI_RESET << "           Read, edit, validate or generate Phison MP INI files\n"
               << "  " << ANSI_GREEN << "sort" << ANSI_RESET << "           Run flash pretest & bad block BIN classification\n"
-              << "  " << ANSI_GREEN << "flash" << ANSI_RESET << "          Download ISP burner & flash low-level MPALL image\n"
+              << "  " << ANSI_GREEN << "flash" << ANSI_RESET << "          Download ISP burner & flash low-level Mass Production image\n"
               << "  " << ANSI_GREEN << "auto" << ANSI_RESET << "           Execute complete automated factory pipeline\n"
               << "  " << ANSI_GREEN << "menu" << ANSI_RESET << "           Interactive terminal UI for factory operators\n\n"
               << ANSI_BOLD << "GLOBAL OPTIONS:" << ANSI_RESET << "\n"
@@ -69,7 +69,7 @@ int main(int argc, char *argv[]) {
         return Suite::run_subcommand_sort(argc - 1, argv + 1);
     }
 
-    if (subcmd == "flash" || subcmd == "mpall") {
+    if (subcmd == "flash" || subcmd == "massproduction") {
         return Suite::run_subcommand_flash(argc - 1, argv + 1);
     }
 

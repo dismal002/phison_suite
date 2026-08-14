@@ -1,8 +1,8 @@
 #include "suite_common.hpp"
 #include "controller_guard.hpp"
-#include "../../sttool/stlibrary_dll/st_sorting.h"
-#include "../../sttool/st_tool/st_tool.h"
-#include "../../mpall/Linux_ver/mpall/phison_scsi.hpp"
+#include "../../sortingtool/sortlibrary_dll/sort_sorting.h"
+#include "../../sortingtool/sorting_tool/sorting_tool.h"
+#include "../../massproduction/Linux_ver/massproduction/phison_scsi.hpp"
 #include <getopt.h>
 #include <iostream>
 #include <iomanip>
@@ -91,13 +91,13 @@ int run_subcommand_sort(int argc, char **argv) {
         log_warn("Target device node cannot be opened directly. Operating in simulation mode.");
     }
 
-    st_sorting_config_t sort_cfg;
+    sort_sorting_config_t sort_cfg;
     std::memset(&sort_cfg, 0, sizeof(sort_cfg));
     sort_cfg.controller_model = ctrl_hex;
     sort_cfg.pretest_mode = static_cast<BYTE>(pretest_mode);
     std::strncpy(sort_cfg.ini_filepath, ini_path.c_str(), sizeof(sort_cfg.ini_filepath) - 1);
 
-    st_sorting_result_t sort_res;
+    sort_sorting_result_t sort_res;
     std::memset(&sort_res, 0, sizeof(sort_res));
 
     log_info("Running sorting routine for Controller ID: 0x" + std::to_string(ctrl_hex) + "...");

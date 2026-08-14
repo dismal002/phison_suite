@@ -1,7 +1,7 @@
 #include "suite_common.hpp"
 #include "controller_guard.hpp"
-#include "../../mpall/Linux_ver/mpall/mp_engine.hpp"
-#include "../../mpall/Linux_ver/mpall/phison_scsi.hpp"
+#include "../../massproduction/Linux_ver/massproduction/mass_engine.hpp"
+#include "../../massproduction/Linux_ver/massproduction/phison_scsi.hpp"
 #include <getopt.h>
 #include <iostream>
 
@@ -47,7 +47,7 @@ int run_subcommand_flash(int argc, char **argv) {
     }
 
     print_banner();
-    log_info("Executing Phison MPALL Low-Level Mass Production Flasher...");
+    log_info("Executing Phison Mass Production Low-Level Flasher...");
 
     Phison::IniParser ini;
     if (!ini.load(ini_path)) {

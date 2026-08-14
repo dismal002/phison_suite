@@ -1,7 +1,7 @@
 #include "suite_common.hpp"
 #include "controller_guard.hpp"
-#include "../../mpall/Linux_ver/mpall/ini_parser.hpp"
-#include "../../mpall/Linux_ver/mpall/param_config.hpp"
+#include "../../massproduction/Linux_ver/massproduction/ini_parser.hpp"
+#include "../../massproduction/Linux_ver/massproduction/param_config.hpp"
 #include <getopt.h>
 #include <iostream>
 #include <fstream>

@@ -1,7 +1,14 @@
 CXX ?= g++
 CC ?= gcc
-CXXFLAGS += -O2 -Wall -Wextra -std=c++17 -I./src -I../mpall/Linux_ver/mpall -I../mpall/Linux_ver/idblk -I../sttool/stlibrary_dll -I../sttool/st_tool -I../sttool/mpall_dll
-CFLAGS += -O2 -Wall -Wextra -I../sttool/stlibrary_dll -I../sttool/mpall_dll
+CXXFLAGS += -O2 -Wall -Wextra -std=c++17 \
+            -I./src \
+            -I../massproduction/Linux_ver/massproduction \
+            -I../sortingtool/sortlibrary_dll \
+            -I../sortingtool/sorting_tool \
+            -I../sortingtool/massproduction_dll
+CFLAGS += -O2 -Wall -Wextra \
+          -I../sortingtool/sortlibrary_dll \
+          -I../sortingtool/massproduction_dll
 
 SUITE_SRCS = src/main.cpp \
              src/suite_common.cpp \
@@ -13,35 +20,34 @@ SUITE_SRCS = src/main.cpp \
              src/sub_auto.cpp \
              src/interactive_menu.cpp
 
-MPALL_SRCS = ../mpall/Linux_ver/mpall/phison_scsi.cpp \
-             ../mpall/Linux_ver/mpall/ini_parser.cpp \
-             ../mpall/Linux_ver/mpall/param_config.cpp \
-             ../mpall/Linux_ver/mpall/isp_flasher.cpp \
-             ../mpall/Linux_ver/mpall/idblock_writer.cpp \
-             ../mpall/Linux_ver/mpall/preformat.cpp \
-             ../mpall/Linux_ver/mpall/mp_engine.cpp \
-             ../mpall/Linux_ver/idblk/chip_timing.cpp
+MASSPRODUCTION_SRCS = ../massproduction/Linux_ver/massproduction/phison_scsi.cpp \
+                      ../massproduction/Linux_ver/massproduction/ini_parser.cpp \
+                      ../massproduction/Linux_ver/massproduction/param_config.cpp \
+                      ../massproduction/Linux_ver/massproduction/isp_flasher.cpp \
+                      ../massproduction/Linux_ver/massproduction/idblock_writer.cpp \
+                      ../massproduction/Linux_ver/massproduction/preformat.cpp \
+                      ../massproduction/Linux_ver/massproduction/mass_engine.cpp
 
-STLIB_CSRCS = ../sttool/stlibrary_dll/st_sorting.c \
-              ../sttool/stlibrary_dll/st_library.c \
-              ../sttool/stlibrary_dll/st_bch.c \
-              ../sttool/stlibrary_dll/st_cnt_command.c \
-              ../sttool/stlibrary_dll/st_ini.c \
-              ../sttool/stlibrary_dll/st_isp.c \
-              ../sttool/mpall_dll/mp_cnt_command.c \
-              ../sttool/mpall_dll/mp_controller.c \
-              ../sttool/mpall_dll/mp_security.c \
-              ../sttool/mpall_dll/mpall_dll.c
+SORTLIB_CSRCS = ../sortingtool/sortlibrary_dll/sort_sorting.c \
+                ../sortingtool/sortlibrary_dll/sort_library.c \
+                ../sortingtool/sortlibrary_dll/sort_bch.c \
+                ../sortingtool/sortlibrary_dll/sort_cnt_command.c \
+                ../sortingtool/sortlibrary_dll/sort_ini.c \
+                ../sortingtool/sortlibrary_dll/sort_isp.c \
+                ../sortingtool/massproduction_dll/mass_cnt_command.c \
+                ../sortingtool/massproduction_dll/mass_controller.c \
+                ../sortingtool/massproduction_dll/mass_security.c \
+                ../sortingtool/massproduction_dll/massproduction_dll.c
 
-SUITE_OBJS = $(SUITE_SRCS:.cpp=.o)
-MPALL_OBJS = $(MPALL_SRCS:.cpp=.o)
-STLIB_OBJS = $(STLIB_CSRCS:.c=.o)
+SUITE_OBJS          = $(SUITE_SRCS:.cpp=.o)
+MASSPRODUCTION_OBJS = $(MASSPRODUCTION_SRCS:.cpp=.o)
+SORTLIB_OBJS        = $(SORTLIB_CSRCS:.c=.o)
 
 TARGET = phison_suite
 
 all: $(TARGET)
 
-$(TARGET): $(SUITE_OBJS) $(MPALL_OBJS) $(STLIB_OBJS)
+$(TARGET): $(SUITE_OBJS) $(MASSPRODUCTION_OBJS) $(SORTLIB_OBJS)
 	$(CXX) $(CXXFLAGS) -o $@ $^
 
 %.o: %.cpp
@@ -51,6 +57,6 @@ $(TARGET): $(SUITE_OBJS) $(MPALL_OBJS) $(STLIB_OBJS)
 	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
-	rm -f $(SUITE_OBJS) $(MPALL_OBJS) $(STLIB_OBJS) $(TARGET)
+	rm -f $(SUITE_OBJS) $(MASSPRODUCTION_OBJS) $(SORTLIB_OBJS) $(TARGET)
 
 .PHONY: all clean

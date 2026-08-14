@@ -1,6 +1,6 @@
 #include "suite_common.hpp"
 #include "controller_guard.hpp"
-#include "../../mpall/Linux_ver/mpall/phison_scsi.hpp"
+#include "../../massproduction/Linux_ver/massproduction/phison_scsi.hpp"
 #include <getopt.h>
 #include <iostream>
 #include <iomanip>

@@ -1,8 +1,8 @@
 #include "suite_common.hpp"
 #include "controller_guard.hpp"
-#include "../../mpall/Linux_ver/mpall/mp_engine.hpp"
-#include "../../mpall/Linux_ver/mpall/phison_scsi.hpp"
-#include "../../sttool/stlibrary_dll/st_sorting.h"
+#include "../../massproduction/Linux_ver/massproduction/mass_engine.hpp"
+#include "../../massproduction/Linux_ver/massproduction/phison_scsi.hpp"
+#include "../../sortingtool/sortlibrary_dll/sort_sorting.h"
 #include <getopt.h>
 #include <iostream>
 
@@ -49,7 +49,7 @@ int run_subcommand_auto(int argc, char **argv) {
 
     print_banner();
     log_info("Starting Phison Unified Automated Factory Pipeline...");
-    log_info("Pipeline Workflow: Scan -> Detect -> Safeguard Check -> Validate INI -> Pretest/Sort -> MPALL Flash");
+    log_info("Pipeline Workflow: Scan -> Detect -> Safeguard Check -> Validate INI -> Pretest/Sort -> Mass Production Flash");
 
     // 1. Scan & Enumerate
     std::vector<Phison::DeviceTargetInfo> devices = Phison::PhisonScsi::enumerate_phison_devices();
@@ -100,20 +100,20 @@ int run_subcommand_auto(int argc, char **argv) {
 
     // 5. Pretest & Flash Sorting
     log_info("Executing Flash Pretest & Sorting Routine...");
-    st_sorting_config_t sort_cfg;
+    sort_sorting_config_t sort_cfg;
     std::memset(&sort_cfg, 0, sizeof(sort_cfg));
     sort_cfg.controller_model = (gen == GEN_LEGACY_USB2) ? 0x2267 : 0x2307;
-    sort_cfg.pretest_mode = ST_PRETEST_MODE_HIGH_LEVEL;
+    sort_cfg.pretest_mode = SORT_PRETEST_MODE_HIGH_LEVEL;
     std::strncpy(sort_cfg.ini_filepath, ini_path.c_str(), sizeof(sort_cfg.ini_filepath) - 1);
 
-    st_sorting_result_t sort_res;
+    sort_sorting_result_t sort_res;
     std::memset(&sort_res, 0, sizeof(sort_res));
     PhisonPretest(nullptr, &sort_cfg, &sort_res);
 
     log_success("Pretest Completed -> Assigned BIN: BIN" + std::to_string(sort_res.assigned_bin) + " | Usable Cap: " + std::to_string(sort_res.usable_capacity_mb) + " MB");
 
-    // 6. MPALL Mass Production Flashing
-    log_info("Triggering MPALL Mass Production Engine...");
+    // 6. Mass Production Flashing
+    log_info("Triggering Mass Production Engine...");
     Phison::MpOptions mp_opts;
     mp_opts.ini_filepath = ini_path;
     mp_opts.target_device = device_path;
@@ -129,7 +129,7 @@ int run_subcommand_auto(int argc, char **argv) {
     engine.write_production_report(results, ini_path);
 
     if (results.empty() || !results[0].success) {
-        log_error("Automated Factory Pipeline Failed during MPALL Flashing!");
+        log_error("Automated Factory Pipeline Failed during Mass Production Flashing!");
         return 1;
     }
 
